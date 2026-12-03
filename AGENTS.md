@@ -2,12 +2,12 @@
 
 A Rust CLI tool for managing a collection of Git repositories.
 
-## Commands
+See @README.md for configuration, usage, and build commands. CI checks formatting with `cargo fmt --all -- --check`.
 
-- `cargo build` — build the project
-- `cargo test` — run tests
-- `cargo fmt --all -- --check` — check formatting
-- `cargo clippy --all-targets -- -D warnings` — lint
+## Releasing
+
+- `cargo publish`: publish to crates.io
+- `gh release create "v$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')" --generate-notes`: tag and create a GitHub release
 
 ## Dependency Policy
 
